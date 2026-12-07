@@ -7,12 +7,12 @@
  *   market.json                     index identity, taxonomy declarations, per-plugin taxonomy
  *   plugins/<dir>/package.json      name, version, engines.dsh, keywords, icon, bundle patch
  *   plugins/<dir>/locale/*.json     display title and description per language
- *   git                             the commit that last changed a plugin directory pins that version
+ *   git                             the commit that last changed a plugin directory pins
+ *                                   its current version; tags <dir>@<version> list older ones
  *
  * Usage:
  *   node scripts/build-index.mjs             write index.json and icons/
  *   node scripts/build-index.mjs --check     fail when either is stale (used by CI)
- *   node scripts/build-index.mjs --history   also list versions tagged <dir>@<version>
  */
 
 import { execFileSync } from 'node:child_process'
@@ -27,7 +27,6 @@ const indexPath = path.join(root, 'index.json')
 
 const flags = new Set(process.argv.slice(2))
 const checkOnly = flags.has('--check')
-const withHistory = flags.has('--history')
 
 const ICON_EXTENSIONS = new Set(['.svg', '.png', '.jpg', '.jpeg', '.webp'])
 const MAX_ICON_BYTES = 256 * 1024
@@ -179,8 +178,7 @@ for (const directoryName of readdirSync(pluginsRoot).sort()) {
   if (icon !== undefined) icons.push(icon)
 
   const current = lastCommitOf(where)
-  const versions = [{ version: pkg.version, commit: current.commit, timestamp: current.timestamp }]
-  if (withHistory) versions.push(...taggedVersions(where, pkg.name))
+  const versions = [{ version: pkg.version, commit: current.commit, timestamp: current.timestamp }, ...taggedVersions(where, pkg.name)]
 
   const seen = new Set()
   const listed = versions

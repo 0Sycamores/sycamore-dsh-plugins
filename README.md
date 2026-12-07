@@ -90,7 +90,7 @@ git add -A && git commit -m "chore: rebuild index"
 ## 版本与更新
 
 - 改插件行为时把该插件 `package.json` 的 `version` 一起 bump 再提交；索引按版本号判断「更新可用」。
-- 想保留历史版本（可装旧版、可回滚）：给发布提交打 tag `<dir>@<version>`，然后 `pnpm build:history`。tag 必须与当时 `package.json` 的 version 一致，否则构建失败。默认构建只收录当前版本。
+- 想保留历史版本（可装旧版、可回滚）：给发布提交打 tag `<dir>@<version>`，下次 `pnpm build` 会自动收录。tag 必须与当时 `package.json` 的 version 一致，否则构建失败。没有 tag 时索引只有当前版本。
 - Discover 卡片上的版本 = 兼容当前 DSH 的最高正式版（没有正式版时取最高预发布版）。
 
 ## 校验

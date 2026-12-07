@@ -16,8 +16,7 @@
 ```sh
 pnpm install         # 装 devDependency（官方索引 validator）
 pnpm new <dir>       # 脚手架：新建 plugins/<dir>
-pnpm build           # 生成 index.json + icons/
-pnpm build:history   # 额外收录 <dir>@<version> tag 指向的历史版本
+pnpm build           # 生成 index.json + icons/（同时收录 <dir>@<version> tag 的历史版本）
 pnpm validate        # 官方 validator + commit/manifest/图标一致性
 pnpm check           # 提交前必跑，CI 用同一命令
 ```

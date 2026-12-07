@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Sycamore's DSH plugins",
+    "zh": "Sycamore 的 DSH 插件"
+  },
+  "description": {
+    "en": "Hand-written plugins for DeepSeek Harness, installed straight from this repository.",
+    "zh": "自用的 DeepSeek Harness 插件，直接从本仓库安装。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools",
+          "zh": "工具"
+        }
+      },
+      "interface": {
+        "title": {
+          "en": "Interface",
+          "zh": "界面"
+        }
+      },
+      "integration": {
+        "title": {
+          "en": "Integration",
+          "zh": "集成"
+        }
+      }
+    },
+    "labels": {
+      "example": {
+        "title": {
+          "en": "Example",
+          "zh": "示例"
+        }
+      },
+      "experimental": {
+        "title": {
+          "en": "Experimental",
+          "zh": "实验性"
+        }
+      },
+      "host-only": {
+        "title": {
+          "en": "Host only",
+          "zh": "仅宿主机"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@sycamore/dsh-plugin-hello-world",
+      "title": {
+        "en": "Hello world",
+        "zh": "Hello world 示例"
+      },
+      "description": {
+        "en": "Adds a hello_world tool that greets someone by name.",
+        "zh": "新增一个 hello_world 工具，按名字打招呼。"
+      },
+      "icon": "icons/hello-world.svg",
+      "author": "Sycamore",
+      "homepage": "https://github.com/0Sycamores/sycamore-dsh-plugins/tree/main/plugins/hello-world",
+      "repository": {
+        "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+        "directory": "plugins/hello-world"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "example"
+        ],
+        "labels": [
+          "example",
+          "host-only"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796654513,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+            "commit": "206fb21b7fefb725eaf620a9a54098d1329c5501",
+            "path": "plugins/hello-world"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}
