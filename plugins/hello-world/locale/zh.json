@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Hello world 示例",
+    "description": "新增一个 hello_world 工具，按名字打招呼。",
+    "detail": "docs/DETAIL.md"
+  }
+}

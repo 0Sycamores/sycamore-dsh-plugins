@@ -1,0 +1,23 @@
+{
+  "name": "sycamore-dsh-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal DeepSeek Harness plugin monorepo and the plugin market index served from it",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "build:history": "node scripts/build-index.mjs --history",
+    "validate": "node scripts/validate-index.mjs",
+    "check": "node scripts/build-index.mjs --check && node scripts/validate-index.mjs",
+    "new": "node scripts/new-plugin.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.2-rc.5",
+    "semver": "^7.8.0"
+  }
+}

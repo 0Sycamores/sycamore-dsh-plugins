@@ -1,0 +1,47 @@
+{
+  "indexUrl": "https://raw.githubusercontent.com/0Sycamores/sycamore-dsh-plugins/main/index.json",
+  "repository": {
+    "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+    "branch": "main"
+  },
+  "packageScope": "@sycamore",
+  "author": "Sycamore",
+  "title": {
+    "en": "Sycamore's DSH plugins",
+    "zh": "Sycamore 的 DSH 插件"
+  },
+  "description": {
+    "en": "Hand-written plugins for DeepSeek Harness, installed straight from this repository.",
+    "zh": "自用的 DeepSeek Harness 插件，直接从本仓库安装。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": { "en": "Tools", "zh": "工具" }
+      },
+      "interface": {
+        "title": { "en": "Interface", "zh": "界面" }
+      },
+      "integration": {
+        "title": { "en": "Integration", "zh": "集成" }
+      }
+    },
+    "labels": {
+      "example": {
+        "title": { "en": "Example", "zh": "示例" }
+      },
+      "experimental": {
+        "title": { "en": "Experimental", "zh": "实验性" }
+      },
+      "host-only": {
+        "title": { "en": "Host only", "zh": "仅宿主机" }
+      }
+    }
+  },
+  "plugins": {
+    "hello-world": {
+      "category": "tools",
+      "labels": ["example", "host-only"]
+    }
+  }
+}

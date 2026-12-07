@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Hello world",
+    "description": "Adds a hello_world tool that greets someone by name.",
+    "detail": "docs/DETAIL.md"
+  }
+}

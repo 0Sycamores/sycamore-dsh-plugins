@@ -1,0 +1,35 @@
+{
+  "name": "@sycamore/dsh-plugin-hello-world",
+  "version": "0.1.0",
+  "description": "Adds a hello_world tool that greets someone by name.",
+  "keywords": ["dsh", "dsh-plugin", "example"],
+  "license": "MIT",
+  "author": "Sycamore",
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
