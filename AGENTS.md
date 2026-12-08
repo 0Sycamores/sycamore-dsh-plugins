@@ -31,4 +31,6 @@ pnpm check           # 提交前必跑，CI 用同一命令
 
 ## 发布
 
-本机 DSH 沙箱里 `git push` 不可用（HTTPS 无凭证、SSH 起不了命名管道）。需要写远端时用 `gh api` 建分支/提交文件；推送由 owner 在本机终端完成。
+- 走 HTTPS 推送（`origin` 就是本仓库地址）。非交互场景设 `GIT_TERMINAL_PROMPT=0`，避免缺凭据时挂起；推送前可以先用 `git push --dry-run origin HEAD:refs/heads/main` 验证鉴权与写权限。
+- 凭据由本机的凭据助手提供（Git Credential Manager、`gh auth login` 之类均可），仓库里不保存任何凭据。
+- 改用 SSH 的话需要自备密钥并把 host key 写进 `known_hosts`，否则会报 `Host key verification failed`。
