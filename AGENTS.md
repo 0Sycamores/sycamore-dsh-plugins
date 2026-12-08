@@ -31,6 +31,6 @@ pnpm check           # 提交前必跑，CI 用同一命令
 
 ## 发布
 
-- 走 HTTPS 推送（`origin` 就是本仓库地址）。非交互场景设 `GIT_TERMINAL_PROMPT=0`，避免缺凭据时挂起；推送前可以先用 `git push --dry-run origin HEAD:refs/heads/main` 验证鉴权与写权限。
-- 凭据由本机的凭据助手提供（Git Credential Manager、`gh auth login` 之类均可），仓库里不保存任何凭据。
-- 改用 SSH 的话需要自备密钥并把 host key 写进 `known_hosts`，否则会报 `Host key verification failed`。
+- 插件市场索引由 `main` 上的 `index.json` 提供，安装端直接读取 `https://raw.githubusercontent.com/0Sycamores/sycamore-dsh-plugins/main/index.json`。
+- 发布一个版本：改插件 → bump `package.json` 的 `version` → `pnpm build` 重新生成 `index.json` 与 `icons/` → 一起提交 → 推 `main`。CI 在每次 push / PR 上跑 `pnpm check`。
+- `main` 的历史就是发布历史：不要强推或改写已推送的提交（安装端按 commit 固定版本，改写会让既有安装指向不存在的对象）；未获授权不要推送。
