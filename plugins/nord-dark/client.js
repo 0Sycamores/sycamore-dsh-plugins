@@ -1,6 +1,13 @@
+(() => {
 /**
  * Nord Dark — repaint the built-in dark palette with the Nord preset from
  * Antigravity.
+ *
+ * Bundle scope: this file is a classic script, so the whole body sits inside an
+ * IIFE. A disabled plugin's bundle is re-executed in the same document when it
+ * is enabled again; top-level `const` declarations would then throw
+ * "Identifier has already been declared", the factory would never register, and
+ * the row would silently stay missing until a page reload.
  *
  * Mechanism: a token override layer (`ctx.theme.overrideTokens`) mounted only
  * while the resolved color scheme is dark. The theme service applies layer
@@ -279,3 +286,4 @@ window.__ModuleLoader__.load({
     }
   },
 })
+})()
