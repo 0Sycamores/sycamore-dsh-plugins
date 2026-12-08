@@ -139,6 +139,50 @@
           }
         }
       ]
+    },
+    {
+      "name": "@sycamore/dsh-plugin-usage-cost",
+      "title": {
+        "en": "Usage & cost",
+        "zh": "用量与成本"
+      },
+      "description": {
+        "en": "Adds a Usage & cost page to Settings: tokens of every session, by day, model, workspace and session, priced from models.dev in USD.",
+        "zh": "在设置里增加「用量与成本」页：汇总每个会话的 Token，按天 / 模型 / 工作区 / 会话拆分，并按 models.dev 价格以美元估算花费。"
+      },
+      "icon": "icons/usage-cost.svg",
+      "author": "Sycamore",
+      "homepage": "https://github.com/0Sycamores/sycamore-dsh-plugins/tree/main/plugins/usage-cost",
+      "repository": {
+        "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+        "directory": "plugins/usage-cost"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "usage",
+          "tokens",
+          "cost",
+          "models.dev"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796720673,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+            "commit": "357a47d5c373c67585aeee103b5594dc54f42170",
+            "path": "plugins/usage-cost"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
     }
   ]
 }
