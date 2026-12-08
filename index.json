@@ -170,12 +170,12 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796720971,
+          "version": "0.1.2",
+          "publishTimestamp": 1796721644,
           "source": {
             "type": "git",
             "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
-            "commit": "4dbe10f3134a98f2023f2569bd047e2839b1e275",
+            "commit": "c3f3477bfb0fc66d93f053a14369b76fcac8a4d7",
             "path": "plugins/usage-cost"
           },
           "engines": {
