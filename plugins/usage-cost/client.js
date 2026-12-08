@@ -726,11 +726,40 @@
     }
   }
 
+  /**
+   * A crashing slot entry is blanked by the slot system, so wrap the page in a
+   * boundary that reports the failure instead of disappearing.
+   */
+  function wrapWithBoundary(R, View) {
+    var h = R.createElement
+    function Crash(props) {
+      return h(
+        'div',
+        { className: 'uc-page' },
+        h('div', { className: 'uc-empty uc-warn' }, 'Usage page crashed: ' + props.message),
+      )
+    }
+    class Boundary extends R.Component {
+      constructor(props) {
+        super(props)
+        this.state = { message: null }
+      }
+      static getDerivedStateFromError(error) {
+        return { message: String((error && error.message) || error) }
+      }
+      render() {
+        if (this.state.message) return h(Crash, { message: this.state.message })
+        return h(View, this.props)
+      }
+    }
+    return Boundary
+  }
+
   window.__ModuleLoader__.load({
     id: PACKAGE,
     factory: function (require) {
       var React = require('react')
-      var View = Section(React)
+      var View = wrapWithBoundary(React, Section(React))
       return {
         inject: ['slots'],
         apply: function (ctx) {

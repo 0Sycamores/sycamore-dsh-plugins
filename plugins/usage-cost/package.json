@@ -1,6 +1,6 @@
 {
   "name": "@sycamore/dsh-plugin-usage-cost",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a Usage & cost page to DSH Settings: cumulative token usage across every session with cost estimated from models.dev prices.",
   "keywords": ["dsh", "dsh-plugin", "usage", "tokens", "cost", "models.dev"],
   "license": "MIT",
@@ -26,9 +26,6 @@
   "engines": {
     "dsh": ">=0.2.2-rc.5"
   },
-  "peerDependencies": {
-    "@deepseek-ai/dsh-client-ui-settings": "^0.2.2-rc.5"
-  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -36,7 +33,7 @@
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-settings"]
+      "inject": []
     }
   }
 }
