@@ -453,6 +453,7 @@
 
   function Section(R) {
     var h = R.createElement
+    var Fragment = R.Fragment
     var useState = R.useState
     var useMemo = R.useMemo
     var TrendView = Trend(R)
@@ -708,10 +709,10 @@
       var body
       if (error) body = h('div', { className: 'uc-empty uc-warn' }, translate('error', { error: error }))
       else if (!data) body = h('div', { className: 'uc-empty' }, translate('empty'))
-      else body = h(React.Fragment, null, cardsView, chart, table, footer)
+      else body = h(Fragment, null, cardsView, chart, table, footer)
 
       return h(
-        React.Fragment,
+        Fragment,
         null,
         styles(R),
         h('div', { className: 'uc-page' }, header, body),
@@ -752,7 +753,9 @@
         return h(View, this.props)
       }
     }
-    return Boundary
+    return function BoundaryHost(props) {
+      return h(Boundary, props)
+    }
   }
 
   window.__ModuleLoader__.load({

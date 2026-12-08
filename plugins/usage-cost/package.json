@@ -1,6 +1,6 @@
 {
   "name": "@sycamore/dsh-plugin-usage-cost",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Adds a Usage & cost page to DSH Settings: cumulative token usage across every session with cost estimated from models.dev prices.",
   "keywords": ["dsh", "dsh-plugin", "usage", "tokens", "cost", "models.dev"],
   "license": "MIT",
