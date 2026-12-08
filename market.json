@@ -42,6 +42,9 @@
     "hello-world": {
       "category": "tools",
       "labels": ["example", "host-only"]
+    },
+    "nord-dark": {
+      "category": "interface"
     }
   }
 }

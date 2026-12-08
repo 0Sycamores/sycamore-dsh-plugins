@@ -1,0 +1,3 @@
+- insert:
+    - id: nord-dark
+      name: '@sycamore/dsh-plugin-nord-dark'
