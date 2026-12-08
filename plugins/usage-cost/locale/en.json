@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Usage & cost",
+    "description": "Adds a Usage & cost page to Settings: tokens of every session, by day, model, workspace and session, priced from models.dev in USD.",
+    "detail": "docs/DETAIL.md"
+  },
+  "section": {
+    "title": "Usage & cost"
+  }
+}

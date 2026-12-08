@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "用量与成本",
+    "description": "在设置里增加「用量与成本」页：汇总每个会话的 Token，按天 / 模型 / 工作区 / 会话拆分，并按 models.dev 价格以美元估算花费。",
+    "detail": "docs/DETAIL.md"
+  },
+  "section": {
+    "title": "用量与成本"
+  }
+}
