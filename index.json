@@ -95,6 +95,50 @@
           }
         }
       ]
+    },
+    {
+      "name": "@sycamore/dsh-plugin-nord-dark",
+      "title": {
+        "en": "Nord Dark",
+        "zh": "Nord 深色主题"
+      },
+      "description": {
+        "en": "Repaints the built-in dark palette with the Nord theme from Antigravity: Polar Night surfaces, white-overlay elevations, and Nord syntax colors.",
+        "zh": "把内置深色配色换成 Antigravity 的 Nord 预设：Polar Night 底色、白色叠层层级、Nord 语法高亮。"
+      },
+      "icon": "icons/nord-dark.svg",
+      "author": "Sycamore",
+      "homepage": "https://github.com/0Sycamores/sycamore-dsh-plugins/tree/main/plugins/nord-dark",
+      "repository": {
+        "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+        "directory": "plugins/nord-dark"
+      },
+      "metadata": {
+        "category": "interface",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "theme",
+          "nord",
+          "dark"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796697013,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
+            "commit": "f4d78d2cbb566016dc5aed8d8092e0b93de04e46",
+            "path": "plugins/nord-dark"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
     }
   ]
 }
