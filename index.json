@@ -126,12 +126,12 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796709580,
+          "version": "0.1.2",
+          "publishTimestamp": 1796710920,
           "source": {
             "type": "git",
             "url": "https://github.com/0Sycamores/sycamore-dsh-plugins",
-            "commit": "fffbdc7d28902b6f92a429940f436ad277092e10",
+            "commit": "7a58354b1df3c9719017d3717af1cb4de4276ad0",
             "path": "plugins/nord-dark"
           },
           "engines": {
