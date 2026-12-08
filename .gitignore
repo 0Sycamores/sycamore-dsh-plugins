@@ -6,9 +6,6 @@ pnpm-debug.log*
 .plugin-market/
 .plugin-market-cache/
 
-# Palette research for plugins/nord-dark (CDP scripts + screenshots), local only
-.nord-research/
-
 # OS noise
 .DS_Store
 Thumbs.db

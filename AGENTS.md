@@ -9,6 +9,8 @@
 - 改插件行为必须同时 bump 该插件 `package.json` 的 `version`，否则索引不会产生「更新可用」。
 - 索引里的 `versions[].source` 只能是 `type: "git"` + 本仓库 `repository.url` + 40 位 commit + `plugins/<dir>` 路径。
 - 插件目录固定形态：`package.json`（`dsh.bundle.patch`、`engines.dsh`、`icon`）、`cordis.patch.yml`、`index.js`、`locale/{en,zh}.json`、`icon.svg`、`docs/DETAIL.md`、`README.md`。
+- 带浏览器半边的插件再加 `client.js`：`package.json` 声明 `dsh.client`（`platform: web`、`inject`、可选 `immediately`）并导出 `"./client"`，用到的 `@deepseek-ai/dsh-*` 同时写进 `peerDependencies`。
+- `client.js` 是 classic script，禁用再启用会在同一文档里**再执行一次**：整段必须包在 IIFE 里，不能有顶层 `const`/`let`，否则二次执行抛 `Identifier has already been declared`，插件启用后静默失效。
 - `locale/en.json` 的 `meta.title`、`meta.description` 是索引必填数据，缺失会让构建失败。
 
 ## 命令

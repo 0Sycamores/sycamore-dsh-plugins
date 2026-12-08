@@ -1,6 +1,6 @@
 {
   "name": "@sycamore/dsh-plugin-nord-dark",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Repaints the built-in dark palette with the Nord theme from Antigravity: Polar Night surfaces, white-overlay elevations, and Nord syntax colors.",
   "keywords": ["dsh", "dsh-plugin", "theme", "nord", "dark"],
   "license": "MIT",
@@ -25,6 +25,9 @@
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-theme": "^0.2.2-rc.5"
   },
   "dsh": {
     "bundle": {

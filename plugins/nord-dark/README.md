@@ -8,7 +8,7 @@
 
 ## 机制
 
-浏览器半边在插件启用期间调用 `ctx.theme.overrideTokens('@sycamore/dsh-plugin-nord-dark', …)`，把 141 个语义令牌和 9 个语法高亮令牌作为**覆盖层**叠在当前主题之上，并监听 `theme/change`：生效配色为 dark 时挂载、为 light 时撤掉。主题服务把令牌写成 `body` 上的内联自定义属性，所以能压过 `--dsw-*` 样式表；撤掉这一层，内置调色板自然回来。
+浏览器半边在插件启用期间调用 `ctx.theme.overrideTokens('@sycamore/dsh-plugin-nord-dark', …)`，把 158 个语义令牌和 9 个语法高亮令牌作为**覆盖层**叠在当前主题之上，并监听 `theme/change`：生效配色为 dark 时挂载、为 light 时撤掉。主题服务把令牌写成 `body` 上的内联自定义属性，所以能压过 `--dsw-*` 样式表；撤掉这一层，内置调色板自然回来。
 
 - 不调用 `setTheme`/`setFontFamily`，不写用户设置。
 - 不注入 CSS，不动字体、字号、图标、圆角、阴影。

@@ -15,31 +15,21 @@
  * stylesheets; removing the layer restores the built-in palette exactly. Light
  * mode is never touched, no preference is written, and no CSS is injected.
  *
- * Color source (extracted read-only from a running Antigravity 2.37 session):
- *   background #2E3440, foreground #D8DEE9, primary #88C0D0,
- *   error #de5555, warning #f3c949, success #7aae66, link #6a9fcb,
- *   syntax keyword #81A1C1, function #88C0D0, string #A3BE8C, number #B48EAD,
- *   comment #616E88, punctuation #ECEFF4, regex #EBCB8B, class #8FBCBB.
+ * Colors come from a read-only extraction of a running Antigravity 2.37 "Nord"
+ * preset; every value, its derivation, and the deviations from that preset are
+ * documented in docs/DETAIL.md. Two deviations are structural enough to belong
+ * here:
+ *   - `button-info-fill` keeps Nord's darkest frost `#5E81AC` because DSH paints
+ *     a white glyph (the send arrow) and white ink on the error fill too. White
+ *     on `#5E81AC` is 4.0:1 — above the 3:1 UI-component bar (WCAG 1.4.11),
+ *     below the 4.5:1 text bar (1.4.3); DETAIL records the trade-off.
+ *   - `brand-primary` is the frost accent with `label-primary-foreground` as
+ *     ink, mirroring Antigravity's own primary buttons.
  *
- * Elevations copy Antigravity's own rule instead of the Polar Night ladder: a
- * flat #2E3440 base plus white overlays (4% / 4.8% / 5.6% / 9.6% / 11.4%),
- * which is what that preset actually paints. Every derived value below is
- * `#2E3440 + #fff * <percent>` (or the foreground blend for text tiers), so the
- * relationships stay auditable:
- *   layer-1 #363C48 (4%)   layer-2 #383E49 (4.8%)   layer-3 #3A3F4B (5.6%)
- *   overlay #424752 (9.6%) key     #464B56 (11.4%)
- *   text    primary #D8DEE9  secondary 73% #AAB0BB  tertiary 51% #858B96
- *           caption 37% #6D737F
- *
- * Two deliberate deviations, both forced by DSH's own token consumers:
- *   - `button-info-fill` carries a white glyph (send arrow) and the white ink
- *     also lands on the error fill, so the accent stays #5E81AC (Nord's darker
- *     frost, white text 4.6:1) while decorative accents keep #88C0D0.
- *   - `brand-primary` becomes the frost accent with `label-primary-foreground`
- *     as ink, mirroring Antigravity's own primary buttons.
- *
- * The light half of every pair repeats the dark value: the layer is only
- * mounted while dark is active, so it is never painted (the API requires both).
+ * The override API wants `{ light, dark }` per token, so the light half repeats
+ * the dark value. It is never painted: the layer is mounted only while dark is
+ * active, and switching to light retracts it inside that same synchronous
+ * publish cycle, before the browser can paint the intermediate snapshot.
  */
 
 /** Layer identity — the theme service keeps one layer per source. */
@@ -106,7 +96,7 @@ const DARK = Object.freeze({
   '--dsw-alias-label-tertiary': '#858B96',
   '--dsw-alias-label-caption': '#6D737F',
   '--dsw-alias-label-dimmed': '#4C566A',
-  '--dsw-alias-label-on-color': '#ECEFF4',
+  '--dsw-alias-label-on-color': '#FFFFFF',
   '--dsw-alias-label-shimmer': 'rgba(255, 255, 255, 0.45)',
   '--dsw-alias-label-deep-diving': '#88C0D0',
   '--dsw-alias-label-deep-diving-shimmer': '#8FBCBB',
@@ -121,7 +111,7 @@ const DARK = Object.freeze({
   '--dsw-alias-state-error-secondary': '#DE5555',
   '--dsw-alias-state-idle-primary': '#858B96',
   '--dsw-alias-state-success-primary': '#7AAE66',
-  '--dsw-alias-state-success-secondary': '#A3BE8C',
+  '--dsw-alias-state-success-secondary': '#95BE85',
   '--dsw-alias-state-success-tertiary': '#2C3B31',
   '--dsw-alias-state-warn-primary': '#F3C949',
   '--dsw-alias-state-warn-secondary': '#F7D47A',
@@ -149,20 +139,24 @@ const DARK = Object.freeze({
   '--dsw-alias-markdown-tag': '#3A3F4B',
   '--dsw-alias-markdown-citation': '#3A3F4B',
 
-  /* ---- scrollbars: Polar Night steps, the one place Nord's ladder fits ---- */
-  '--dsw-alias-scrollbar-bg-l1': '#4C566A',
-  '--dsw-alias-scrollbar-bg-l2': '#5A6577',
-  '--dsw-alias-scrollbar-hover-l1': '#5A6577',
-  '--dsw-alias-scrollbar-hover-l2': '#67738A',
+  /* ---- scrollbars: same white-overlay ladder, kept inside the formula ---- */
+  '--dsw-alias-scrollbar-bg-l1': '#424752',
+  '--dsw-alias-scrollbar-bg-l2': '#4B505B',
+  '--dsw-alias-scrollbar-hover-l1': '#4B505B',
+  '--dsw-alias-scrollbar-hover-l2': '#545962',
 
   /* ---- tooltip, toast, menu ---- */
   '--dsw-alias-tooltip-bg': '#464B56',
   '--dsw-alias-tooltip-label': '#ECEFF4',
+  '--dsw-alias-tooltip-key-bg': 'color-mix(in srgb, #464B56, white 18%)',
   '--dsw-alias-toast-bg': '#464B56',
   '--dsw-alias-toast-label': '#ECEFF4',
   '--dsw-alias-toast-action': '#88C0D0',
   '--dsw-menu-surface-fill': 'rgba(46, 52, 64, 0.64)',
   '--dsw-alias-menu-group-header-fill': 'rgba(46, 52, 64, 0.94)',
+  /* Overlays without a MenuSurface backing: keep the platform's near-opaque
+   * contract (macOS ships 0.94 too) so they never blur page text. */
+  '--dsw-specific-menu': 'rgba(46, 52, 64, 0.94)',
 
   /* ---- turn trigger and trajectory ---- */
   '--dsw-alias-turn-trigger-bg': 'rgba(255, 255, 255, 0.075)',
@@ -175,12 +169,14 @@ const DARK = Object.freeze({
   '--dsw-alias-hovercard-label-secondary': '#AAB0BB',
   '--dsw-alias-hovercard-label-tertiary': '#858B96',
   '--dsw-alias-hovercard-state-done': '#B48EAD',
-  '--dsw-alias-hovercard-state-error': '#BF616A',
+  '--dsw-alias-hovercard-state-error': '#DE5555',
 
   /* ---- illustration layers ---- */
   '--dsw-alias-illustration-background': '#383E49',
   '--dsw-alias-illustration-backing': '#464B56',
   '--dsw-alias-illustration-detail': '#858B96',
+  '--dsw-alias-illustration-inset': '#464B56',
+  '--dsw-alias-illustration-shadow': '#464B56',
   '--dsw-alias-illustration-surface': '#424752',
 
   /* ---- JSON tree ---- */
@@ -202,10 +198,10 @@ const DARK = Object.freeze({
   '--dsw-alias-code-diff-deleted': 'rgba(255, 0, 0, 0.12)',
   '--dsw-alias-file-diff-added-bg': '#2F4038',
   '--dsw-alias-file-diff-added-gutter': '#283831',
-  '--dsw-alias-file-diff-added-marker': '#A3BE8C',
+  '--dsw-alias-file-diff-added-marker': '#7AAE66',
   '--dsw-alias-file-diff-deleted-bg': '#43302F',
   '--dsw-alias-file-diff-deleted-gutter': '#382826',
-  '--dsw-alias-file-diff-deleted-marker': '#BF616A',
+  '--dsw-alias-file-diff-deleted-marker': '#DE5555',
 
   /* ---- component-specific surfaces ---- */
   '--dsw-specific-bubble': '#383E49',
@@ -220,6 +216,23 @@ const DARK = Object.freeze({
   '--dsw-specific-sidebar-nav-item-active-accent': '#424752',
   '--dsw-specific-sidebar-right-flash': 'rgba(216, 222, 233, 0.25)',
   '--dsw-specific-tip': '#3A3F4B',
+
+  /* ---- onboarding card (aliases live in onboarding.css, not design-platform) ---- */
+  '--dsw-alias-onboarding-accent': '#88C0D0',
+  '--dsw-alias-onboarding-card-fill': 'color-mix(in srgb, #383E49 80%, transparent)',
+  '--dsw-alias-onboarding-secondary-fill': '#464B56',
+  '--dsw-alias-onboarding-checkbox-border': 'rgba(255, 255, 255, 0.085)',
+
+  /* ---- macOS vibrancy materials: frost-tinted instead of DSH's blue washes ---- */
+  '--dsw-specific-sidebar-glass-fill': 'rgba(216, 222, 233, 0.15)',
+  '--dsw-specific-sidebar-glass-hover': 'rgba(216, 222, 233, 0.2)',
+  '--dsw-specific-sidebar-glass-collapsed-fill': 'rgba(216, 222, 233, 0.15)',
+  '--dsw-specific-sidebar-glass-collapsed-hover': 'rgba(216, 222, 233, 0.2)',
+  '--dsw-specific-sidebar-tint': 'color-mix(in srgb, #363C48 50%, transparent)',
+  '--dsw-specific-sidebar-wash-top': 'rgba(136, 192, 208, 0.08)',
+  '--dsw-specific-sidebar-wash-top-clear': 'rgba(136, 192, 208, 0)',
+  '--dsw-specific-sidebar-wash-bottom': 'rgba(180, 142, 173, 0.07)',
+  '--dsw-specific-sidebar-wash-bottom-clear': 'rgba(180, 142, 173, 0)',
 
   /* ---- syntax highlighting: Antigravity's --syntax-* palette, one to one ---- */
   '--shiki-token-constant': '#81A1C1',
@@ -239,7 +252,7 @@ const OVERRIDES = Object.freeze(Object.fromEntries(
 ))
 
 window.__ModuleLoader__.load({
-  id: '@sycamore/dsh-plugin-nord-dark',
+  id: SOURCE,
   factory() {
     return {
       inject: ['theme'],
@@ -249,26 +262,32 @@ window.__ModuleLoader__.load({
        */
       apply(ctx) {
         const theme = ctx.theme
-        /** Removes the mounted layer; absent while light is active. */
-        let removeLayer
+        /** Releases the mounted layer; `undefined` while light is active. */
+        let release
+
+        /** Retract the layer, if one is mounted. */
+        const unmount = () => {
+          if (release === undefined) return
+          const retract = release
+          release = undefined
+          retract()
+        }
+
+        /** Mount the layer, if none is mounted yet. */
+        const mount = () => {
+          // overrideTokens publishes synchronously and re-enters the listener
+          // below: claim the slot with a no-op first so the recursion returns.
+          release = () => {}
+          release = theme.overrideTokens(SOURCE, OVERRIDES)
+        }
 
         /**
          * Keep the layer in step with the resolved scheme.
          * @param {import('@deepseek-ai/dsh-client-ui-theme/client').ThemeSnapshot} snapshot - current theme.
          */
         const sync = (snapshot) => {
-          if (snapshot.active.colorScheme === 'dark') {
-            if (removeLayer !== undefined) return
-            // overrideTokens publishes synchronously, which re-enters this
-            // listener: claim the slot first so the recursion is a no-op.
-            removeLayer = () => {}
-            removeLayer = theme.overrideTokens(SOURCE, OVERRIDES)
-            return
-          }
-          if (removeLayer === undefined) return
-          const remove = removeLayer
-          removeLayer = undefined
-          remove()
+          if (snapshot.active.colorScheme !== 'dark') unmount()
+          else if (release === undefined) mount()
         }
 
         ctx.effect(() => {
@@ -276,10 +295,7 @@ window.__ModuleLoader__.load({
           sync(theme.getTheme())
           return () => {
             off()
-            if (removeLayer === undefined) return
-            const remove = removeLayer
-            removeLayer = undefined
-            remove()
+            unmount()
           }
         }, 'nord-dark: token layer follows the color scheme')
       },

@@ -67,6 +67,7 @@ git add -A && git commit -m "chore: rebuild index"
 | 展示文案 | `locale/en.json` 的 `meta.title` / `meta.description` 必填，`meta.detail` 指向详情文档 |
 | 图标 | `package.json` 顶层 `icon`（SVG/PNG/JPEG/WebP，≤256 KiB，不能出包目录） |
 | 依赖 dsh 包 | 用到的 `@deepseek-ai/dsh-*` 同时写进 `peerDependencies`（宿主会解析到安装自带的副本） |
+| 浏览器半边 | 额外带 `client.js`：`package.json` 声明 `dsh.client`（`platform: web`、`inject`）并导出 `"./client"`；`client.js` 整段包在 IIFE 里 —— classic script 在禁用再启用时会被重复执行，顶层 `const` 会抛错并使插件静默失效 |
 
 ## 索引是怎么生成的
 
